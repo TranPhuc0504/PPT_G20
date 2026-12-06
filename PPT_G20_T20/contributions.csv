@@ -1,0 +1,4 @@
+﻿member_id,mssv,full_name,class,group,role,participation_status,review_v2_images,review_v2_revision2,crosscheck_internal_images,gd2_contribution,contribution_percent
+G20_SV01,2512416,Trần Quang Phúc,L02,G20,Nhóm trưởng,Tham gia đầy đủ,398,38,40,"Điều phối nhóm; xây dựng thuật toán (cặp 3, cặp 5), phân tích kết quả, tổng hợp báo cáo.",100%
+G20_SV02,2513075,Hoàng Minh Phú,L02,G20,Thành viên,Tham gia đầy đủ,399,0,40,"Xây dựng cơ sở lý thuyết, kiểm chứng, khảo sát sai số (cặp 2, cặp 4).",100%
+G20_SV03,2512403,Nguyễn Trương Quốc Phong,L02,G20,Thành viên,Tham gia đầy đủ,398,0,40,"Lọc dữ liệu, phân tích bổ sung Newton và đếm fallback (cặp 1, cặp 2); kiểm mã chéo, lập biên bản M6.",100%

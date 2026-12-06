@@ -1,10 +1,10 @@
 """Mở rộng (Đề 20): tìm T bằng Newton có bảo vệ (fallback về chia đôi) và so sánh với chia đôi.
 
 Chạy: python src\\newton.py
-  1) results/newton_kiem_chung.csv : kiểm chứng y = 1 + t (biết T*): vòng, sai số, residual; MAE, RMSE, E∞
-  2) results/newton_bac_hoi_tu.csv : sai số theo từng vòng và bậc hội tụ thực nghiệm của hai phương pháp
-  3) results/newton_compare.csv    : dữ liệu A/B (f1, f2, f4): sai số T so với T chuẩn, residual; MAE, RMSE, E∞
-  4) results/newton_diem_dau.csv   : so sánh cách chọn điểm đầu T0 của Newton
+  1) results/newton_bao_ve/newton_kiem_chung.csv : kiểm chứng y = 1 + t (biết T*): vòng, sai số, residual; MAE, RMSE, E∞
+  2) results/newton_bao_ve/newton_bac_hoi_tu.csv : sai số theo từng vòng và bậc hội tụ thực nghiệm của hai phương pháp
+  3) results/newton_bao_ve/newton_so_sanh_du_lieu.csv    : dữ liệu A/B (f1, f2, f4): sai số T so với T chuẩn, residual; MAE, RMSE, E∞
+  4) results/newton_bao_ve/newton_diem_dau.csv   : so sánh cách chọn điểm đầu T0 của Newton
 Cần chạy chuan_bi_du_lieu.py trước (để có các file lưới).
 """
 import math
@@ -103,7 +103,7 @@ def kiem_chung_newton(cfg):
               ["tol (phút)", "Q (xe·phút)", "Phương pháp", "Số vòng", "Số lần fallback", "T* đúng (phút)",
                "T (phút)", "|T − T*| (phút)", "Residual F(T) (xe·phút)", "MAE (phút)", "RMSE (phút)",
                "E∞ (phút)"], rows)
-    print("Đã ghi results/newton_kiem_chung.csv")
+    print("Đã ghi results/newton_bao_ve/newton_kiem_chung.csv")
 
 
 # ==== 3. Bậc hội tụ thực nghiệm: sai số theo từng vòng (y = 1 + t, Q giữa) ====
@@ -145,7 +145,7 @@ def bac_hoi_tu(cfg):
     p_nt, _, cham = ket_luan[NT]
     print("Newton  : p_n = %s (lý thuyết 2) -> bậc 2; sai số chạm mức làm tròn máy ở vòng %s" % (
         ", ".join("%.2f" % p for p in p_nt), cham))
-    print("Đã ghi results/newton_bac_hoi_tu.csv")
+    print("Đã ghi results/newton_bao_ve/newton_bac_hoi_tu.csv")
 
 
 # ==== 4. Dữ liệu A/B: sai số T (so với T chuẩn), residual, số vòng của hai phương pháp ====
@@ -176,7 +176,7 @@ def so_sanh_du_lieu(cfg):
                     mae, rmse, einf = metrics(ss[ten])
                     rows.append([seg, "f%d" % f, "tổng hợp", ten, "", "", "", "", "", "",
                                  "%.3e" % mae, "%.3e" % rmse, "%.3e" % einf])
-    write_csv("newton_compare.csv",
+    write_csv("newton_so_sanh_du_lieu.csv",
               ["Đoạn", "Lưới", "Mức q", "Phương pháp", "Số vòng", "Số lần fallback", "T chuẩn (phút)", "T (phút)",
                "|T − T chuẩn| (phút)", "Residual F(T) (xe·phút)", "MAE (phút)", "RMSE (phút)", "E∞ (phút)"], rows)
     print("\n== (3) Dữ liệu A/B (tol = %g): sai số T so với T chuẩn (chia đôi, tol %g) ==" % (tol, TOL_CHUAN))
@@ -186,7 +186,7 @@ def so_sanh_du_lieu(cfg):
             vong = [x[4] for x in rows if x[0] == r[0] and x[1] == r[1] and x[3] == r[3] and x[2] != "tổng hợp"]
             print("%-4s %-4s %-9s %6s %11s %11s %11s" % (r[0], r[1], r[3], "%d-%d" % (min(vong), max(vong)),
                                                         r[10], r[11], r[12]))
-    print("Đã ghi results/newton_compare.csv")
+    print("Đã ghi results/newton_bao_ve/newton_so_sanh_du_lieu.csv")
 
 
 # ==== 5. So sánh cách chọn điểm đầu T0 (lưới gốc f1) ====
@@ -217,7 +217,7 @@ def so_sanh_diem_dau(cfg):
     for r in rows:
         o = "".join(" %12s" % ("%d (%d)" % (r[2 + 2 * i], r[3 + 2 * i])) for i in range(len(cach)))
         print("%-5s %-5s" % (r[0], r[1]) + o)
-    print("Đã ghi results/newton_diem_dau.csv")
+    print("Đã ghi results/newton_bao_ve/newton_diem_dau.csv")
 
 
 if __name__ == "__main__":

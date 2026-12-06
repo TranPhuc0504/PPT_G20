@@ -1,0 +1,41 @@
+﻿image_id,Camera,Ca,Rổ duyệt,Số box SV (2w/bus/car/truck),Ôm người lái (Y/tổng),Sai lớp (Y/tổng),Box thừa (Y/tổng),Thiếu xe (Y/tổng),F1 ảnh @0.50,Kết luận,Tag DEC
+19849f75f1f09c5ed0e13970d041de44352abb516cc0d937ed6fcaa90ff4305c,camhangxanh3,evening_peak,Ưu tiên rà soát,50/2/8/0,21/21,—,1/7,—,0.891,Lỗi nhẹ,"DEC-01, DEC-02"
+241a1e2b1da3236d07716ef82d3909e85ca6f25e41e1264fa87114aa9a4e53bf,camvongxoayphulam1,evening_peak,Ưu tiên rà soát,46/3/17/0,18/18,2/4,0/3,—,0.955,Lỗi nhẹ,"DEC-02, DEC-03"
+2ea7b9ad694b963c051778c54436ad74d59eee257e425d5283088dcbbce46d39,camhangxanh3,evening_peak,Ưu tiên rà soát,28/2/11/0,17/17,—,0/3,—,0.976,Lỗi nhẹ,DEC-02
+a65c47c6693eb90565565d1bd96b9f686a4cef0a3e758aa90feee25aa06a99ff,camvongxoayphulam1,evening_peak,Ưu tiên rà soát,39/4/9/0,15/15,1/2,0/2,—,0.962,Lỗi nhẹ,"DEC-02, DEC-03"
+27add51706a80981eeffa6d19b759e7efcc9647ce0b9879370c1ee36424795ee,camhangxanh3,morning_peak,Ưu tiên rà soát,22/0/5/0,15/15,0/1,0/1,—,0.852,Lỗi nhẹ,DEC-02
+b679985544abc9fa793db151806385cfdc3b08ded22434140b247925f27a225a,camhangxanh3,noon,Ưu tiên rà soát,24/0/14/3,14/14,0/1,1/2,—,0.938,Lỗi nhẹ,"DEC-01, DEC-02"
+fb2e71286cec7d9b6d07886dd6e10291f5c5078d21b7cb182d4bd148ccdca2cb,camhangxanh3,night,Ưu tiên rà soát,29/3/2/0,14/14,1/1,2/2,—,0.879,Lỗi nặng,"DEC-01, DEC-02, DEC-03, DEC-04"
+c0a4bcec3e4c10fcfba5b2c1b5b753c38dc2b1bd5c1a13adcd6aa007228e5743,cambathanghailedaihanh,morning_peak,Ưu tiên rà soát,32/0/13/1,14/14,1/1,0/2,0/1,0.978,Lỗi nhẹ,"DEC-02, DEC-03"
+d92a340b53a6fd657740a351aa01e9164d7ad3dfc8df4f68403c40afd20552db,camvongxoayphulam1,evening_peak,Ưu tiên rà soát,61/0/6/0,14/14,—,0/5,—,1,Lỗi nhẹ,DEC-02
+b078acbd1ba8edb08a50720e7ba40d91280130c42845f12e72146e41fcfcf7fe,camkhucongnghiepvinhloc,evening_peak,Ưu tiên rà soát,26/0/10/7,12/12,1/3,0/2,—,0.977,Lỗi nhẹ,"DEC-02, DEC-03"
+f30a8efe34b81c40eaf1cdec6b24ca178d5fb3ab744997b71dcce85cfa97d788,cambathanghailedaihanh,evening_peak,Ưu tiên rà soát,34/0/7/0,4/4,0/1,2/15,—,1,Lỗi nhẹ,"DEC-01, DEC-02, DEC-04"
+4e5905da48ba80af4debce071b4e37039a7f05a9018a3db752c517ee92079c16,cambathanghailedaihanh,morning_peak,Ưu tiên rà soát,24/0/8/0,11/11,0/1,0/3,0/1,0.938,Lỗi nhẹ,DEC-02
+deafd6ad52794fc71831308297fcabf823c62197bcc77304cfbbaebf9fe575da,camcauvuotansuong3,morning_peak,Ưu tiên rà soát,38/2/3/2,13/13,1/1,0/1,—,0.978,Lỗi nhẹ,"DEC-02, DEC-03"
+b55f46e80e1c8dd20aa8c616d5a9fbc8b9c065d39f2b7ffd54a7e4de58509854,camcongtruongdanchu2,evening_peak,Ưu tiên rà soát,23/1/4/0,12/12,—,0/1,2/2,0.966,Lỗi nhẹ,DEC-02
+e80513d6ad67ce573d94c4b9195fceb3520cfdded64c9bac353727aa1f65fb58,camcongtruongdanchu2,evening_peak,Ưu tiên rà soát,27/1/8/0,9/9,1/2,0/1,—,0.944,Lỗi nhẹ,"DEC-02, DEC-03"
+8dc28a21b92e18635f4980f144f8e4a4442c45ae975a33588d5033a47bc28562,cambathanghailedaihanh,noon,Ưu tiên rà soát,22/1/18/1,8/8,0/3,0/1,—,0.976,Lỗi nhẹ,DEC-02
+4aeae2e7e3f44d00032c75af490e8ba20a83c45ef3864a0fb08c5a058ffb5f1c,cambathanghailedaihanh,morning_peak,Ưu tiên rà soát,29/0/13/0,11/11,1/1,0/1,—,0.976,Lỗi nhẹ,"DEC-02, DEC-03"
+a9f527da4ed024d6ea0f578de0dee03f512b556ad1a5f5e0af489305931bd432,camcongtruongdanchu2,noon,Ưu tiên rà soát,39/0/6/0,11/11,—,0/2,—,1,Lỗi nhẹ,DEC-02
+e65957ac763ac43508a58f009e9a10abef34afa55b67d6d23b4adcdb727bc684,camcongtruongdanchu2,morning_peak,Ưu tiên rà soát,25/0/4/0,12/12,—,0/1,—,1,Lỗi nhẹ,DEC-02
+9fd2e2ed9633de8fff5815d4101641941981d1a19656fe289791c45a721e770a,camcongtruongdanchu2,morning_peak,Ưu tiên rà soát,37/0/6/0,13/13,—,—,—,1,Lỗi nhẹ,DEC-02
+5cfb1abce469688d540f8b5f1968a54e2ac65da629081c3bd02d1bb17f8b6361,camcongtruongdanchu2,noon,Ưu tiên rà soát,18/0/14/0,12/12,—,—,—,0.969,Lỗi nhẹ,DEC-02
+9bb2915bdd2c1c75474abf7e62d66937cad2945c126534a6f2c5614dcb748894,camcauvuotansuong3,evening_peak,Ưu tiên rà soát,20/0/2/1,9/9,0/2,0/1,—,1,Lỗi nhẹ,DEC-02
+e3cbf37a9d36a155f8840769c21a056ef7ad36dbc5ed9fe6f1d500f98a2929b9,cambathanghailedaihanh,evening_peak,Ưu tiên rà soát,49/0/5/0,9/9,—,1/3,—,0.991,Lỗi nhẹ,"DEC-01, DEC-02"
+07b3898e45af1e722719a32523914065375334224dfb1620e6806a806292e33f,camcongtruongdanchu2,noon,Ưu tiên rà soát,30/0/13/0,10/10,—,0/2,—,1,Lỗi nhẹ,DEC-02
+aa5457289a91cf195e9d8e3bcfedcaf78a58c929de70bbe186dbbbe93f4f2806,camnutgiaocaygo3,morning_peak,Ngẫu nhiên sạch,11/0/0/0,—,—,—,—,1,Đạt,
+e12481e054047e33a76556e09c8438ddaa2d5d0152dde85025ee0b2f4e17b796,camcongtruongdanchu2,morning_peak,Ngẫu nhiên sạch,6/1/3/0,—,—,—,—,1,Đạt,
+bed2f77b9691439064097d6310d340a782023f0cbe81dc01338e110b97475e9b,camnutgiaocaygo3,night,Ngẫu nhiên sạch,6/0/2/0,—,—,—,—,1,Đạt,
+e721325cb0c6a84cf8b1db7e95af47162034bd7eb788c684a92b9d1881a21269,camcongtruongdanchu2,morning_peak,Ngoài mục tiêu,30/0/2/0,10/10,—,0/2,—,1,Lỗi nhẹ,DEC-02
+819e4aa45abdb0fa60acbf4fc04d8342a26dbd94bb73abe0c6703a45541df361,cambathanghailedaihanh,morning_peak,Ngoài mục tiêu,33/2/7/0,7/7,0/1,0/2,0/1,1,Lỗi nhẹ,DEC-02
+a2f897cb6b1852de801e3fc14f683b74b87e2c8c9dd02e26f91d98967a266098,camhangxanh3,evening_peak,Ngoài mục tiêu,15/2/15/0,8/8,—,0/2,—,0.969,Lỗi nhẹ,DEC-02
+4eb40b8baf0f65a8cbc9ae4c15dbd899fd165b970e8b3f657f532a31d6f48be8,camcauvuotansuong3,evening_peak,Ngoài mục tiêu,16/0/1/11,7/7,2/3,—,—,0.929,Lỗi nhẹ,"DEC-02, DEC-03"
+82c300070e832e789d2e4cc620d2dae022d9d50441fefc859abf65c25bd6c411,camnutgiaocaygo3,night,Ngoài mục tiêu,30/0/4/1,3/3,1/1,0/5,—,0.971,Lỗi nhẹ,"DEC-02, DEC-03"
+a60330ba9709040b93214625ea3fdfbfdabb10f36ae5460aeee363e77d8e567b,camcongtruongdanchu2,evening_peak,Ngoài mục tiêu,27/0/8/0,10/10,—,—,—,1,Lỗi nhẹ,DEC-02
+229253ef3d0adf216ce58ccd765b9945104b1e9dc9b19ae6880be624ced5fa6b,camkhucongnghiepvinhloc,evening_peak,Ngoài mục tiêu,37/0/2/4,10/10,—,—,—,1,Lỗi nhẹ,DEC-02
+76dc3f89ba3e637680597f25f0c329057afe22d93fe4706f1061783d1c22f79d,camcongtruongdanchu2,morning_peak,Ngoài mục tiêu,15/0/0/0,9/9,—,0/1,—,1,Lỗi nhẹ,DEC-02
+9049396afe426fe19f1257a1223ce44c9593267dab019064d202e3546c295374,camcongtruongdanchu2,night,Ngoài mục tiêu,19/0/10/0,6/6,—,1/4,—,0.982,Lỗi nhẹ,"DEC-02, DEC-04"
+b05ba0813d821abf231d8956a25702d5b080306b5634eaa0e65c4a4742094c1c,camnutgiaocaygo3,night,Ngoài mục tiêu,10/0/2/0,—,—,0/6,—,1,Đạt,
+729febf680b3e2aa5737b507829ebfa8e2988a69c9421624bca7120682fe49f6,camcauvuotansuong3,morning_peak,Ngoài mục tiêu,18/1/0/6,6/6,2/2,0/1,—,0.92,Lỗi nhẹ,"DEC-02, DEC-03"
+1b38673d4972860cd19f8559a00b27dbd94222efbaceca39a4847faced1cabf1,camhangxanh3,morning_peak,Ngoài mục tiêu,16/2/14/1,8/8,0/1,0/1,—,1,Lỗi nhẹ,DEC-02
+a4304e80104a604507f59c471a1a9f84bde4d29111e3264e14472138dfa9cdcc,cambathanghailedaihanh,noon,Ngoài mục tiêu,19/2/18/3,6/6,1/2,0/2,—,0.976,Lỗi nhẹ,"DEC-02, DEC-03"

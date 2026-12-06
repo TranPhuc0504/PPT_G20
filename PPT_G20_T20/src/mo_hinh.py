@@ -43,6 +43,40 @@ def results_dir():
     return d
 
 
+# Mỗi bảng kết quả nằm trong 1 thư mục con của results/ (tên tiếng Việt không dấu)
+THU_MUC_KQ = {
+    "kiem_tra_du_lieu.csv": "kiem_tra_du_lieu",
+    "tich_phan.csv": "tich_phan_chia_doi", "chia_doi.csv": "tich_phan_chia_doi",
+    "lam_thua_luoi.csv": "tich_phan_chia_doi", "dung_sai.csv": "tich_phan_chia_doi",
+    "kiem_chung_dung_sai.csv": "kiem_chung", "kiem_chung_lam_thua.csv": "kiem_chung",
+    "doi_chung_thu_vien.csv": "kiem_chung",
+    "newton_kiem_chung.csv": "newton_bao_ve", "newton_bac_hoi_tu.csv": "newton_bao_ve",
+    "newton_so_sanh_du_lieu.csv": "newton_bao_ve", "newton_diem_dau.csv": "newton_bao_ve",
+    "sai_so_du_lieu_tung_anh.csv": "sai_so_du_lieu/doi_chieu_snapshot",
+    "sai_so_du_lieu_dem_xe.csv": "sai_so_du_lieu/doi_chieu_snapshot",
+    "sai_so_du_lieu_thoi_diem_T.csv": "sai_so_du_lieu/doi_chieu_snapshot",
+    "so_sanh_3_nguon_sai_so.csv": "sai_so_du_lieu/doi_chieu_snapshot",
+    "doi_chieu_lam_thua.csv": "sai_so_du_lieu/doi_chieu_snapshot",
+}
+THU_MUC_HINH = "hinh"
+
+
+def thu_muc_kq(name):
+    # Thư mục con (tính từ results/) của một bảng; ra_soat_* là nhóm tự rà, kiem_dinh_* là đánh giá của GV
+    if name.startswith("ra_soat_"):
+        return "sai_so_du_lieu/nhom_ra_soat"
+    if name.startswith("kiem_dinh_"):
+        return "sai_so_du_lieu/danh_gia_giang_vien"
+    return THU_MUC_KQ.get(name, "")
+
+
+def duong_dan_kq(name):
+    # Đường dẫn đầy đủ của một bảng kết quả; tự tạo thư mục con nếu chưa có
+    d = results_dir() / thu_muc_kq(name)
+    d.mkdir(parents=True, exist_ok=True)
+    return d / name
+
+
 # ==== Phần 2: tích phân hình thang =================================
 # 2.1: Đọc dữ liệu từ lưới (grid) và kiểm tra tính hợp lệ
 
@@ -329,7 +363,7 @@ def khao_sat_lam_thua(cfg, seg, kind="timestamps"):
         if None not in Ts:
             errs = [T - Tr for T, Tr in zip(Ts, Tref)]   # độ lệch so với lưới gốc (phút)
             sai_so[f] = metrics(errs)
-    p = float("nan")                                 # chỉ báo bậc p = log2(E_f4 / E_f2)
+    p = float("nan")                                 # bậc hội tụ p ước lượng = log2(E_f4 / E_f2)
     if 2 in sai_so and 4 in sai_so and sai_so[2][2] > 0 and sai_so[4][2] > 0:
         p = math.log2(sai_so[4][2] / sai_so[2][2])
     return {"Qs": Qs, "Tref": Tref, "T_thua": T_thua, "sai_so": sai_so, "p": p}
@@ -367,7 +401,7 @@ def thu_khao_sat():
         print(dong)
     for f, (mae, rmse, einf) in ls["sai_so"].items():
         print("  f%d: MAE = %.4f  RMSE = %.4f  E∞ = %.4f" % (f, mae, rmse, einf))
-    print("  Chỉ báo p = log2(E_f4 / E_f2) = %.3f (dữ liệu thực có nhiễu, chỉ tham khảo)" % ls["p"])
+    print("  Bậc hội tụ p ước lượng = log2(E_f4 / E_f2) = %.3f (dữ liệu thực có nhiễu, chỉ tham khảo)" % ls["p"])
     print("\n(2) Dung sai chia đôi, đoạn %s, lưới f1" % seg)
     for r in khao_sat_dung_sai(cfg, seg):
         print("  q = %.2f  tol = %-7g vòng = %2d  |T - T(tol chính thức)| = %s phút" % (
@@ -378,14 +412,15 @@ def thu_khao_sat():
 # 5.1: Lập các bảng kết quả cho cả A, B và ghi ra file CSV
 
 def write_csv(name, head, rows):
-    # Ghi bảng vào results/<name>. utf-8-sig để Excel hiện đúng tiếng Việt có dấu.
+    # Ghi bảng vào results/<thư mục con>/<name>. utf-8-sig để Excel hiện đúng tiếng Việt có dấu.
     try:
-        with open(results_dir() / name, "w", newline="", encoding="utf-8-sig") as fh:
+        with open(duong_dan_kq(name), "w", newline="", encoding="utf-8-sig") as fh:
             w = csv.writer(fh)
             w.writerow(head)
             w.writerows(rows)
     except PermissionError:
-        raise SystemExit("Không ghi được results/%s: file đang mở (Excel?). Đóng file rồi chạy lại." % name)
+        raise SystemExit("Không ghi được %s: file đang mở (Excel?). Đóng file rồi chạy lại."
+                         % duong_dan_kq(name).relative_to(ROOT).as_posix())
 
 
 def lap_bang(cfg):
@@ -417,22 +452,22 @@ def lap_bang(cfg):
             k = khao_sat_lam_thua(cfg, seg, kind)    # (c) làm thưa lưới
             for f, (mae, rmse, einf) in k["sai_so"].items():
                 ls.append([seg, "f%d" % f, "%.4f" % mae, "%.4f" % rmse, "%.4f" % einf, ""])
-            ls.append([seg, "chỉ báo p", "", "", "", "%.3f" % k["p"]])
+            ls.append([seg, "bậc hội tụ p ước lượng", "", "", "", "%.3f" % k["p"]])
             for r in khao_sat_dung_sai(cfg, seg, kind):   # (d) dung sai
                 ds.append([seg, "%d%%" % round(100 * r["q"]), "%g" % r["tol"], r["iters"],
                            "%.9f" % r["T"], "%.3e" % r["lech"], "%.3e" % r["residual"]])
     return {
-        "integral_summary.csv": (["Đoạn", "Lưới", "Số mốc", "Thời gian phủ (phút)", "Tổng tải I_tot (xe·phút)",
+        "tich_phan.csv": (["Đoạn", "Lưới", "Số mốc", "Thời gian phủ (phút)", "Tổng tải I_tot (xe·phút)",
                                   "Số xe trung bình theo thời gian (xe)"]
                                  + ["Q %d%% (xe·phút)" % round(100 * q) for q in qs], tp),
-        "bisection_results.csv": (["Đoạn", "Lưới", "Mức q", "Q (xe·phút)", "Khoảng k chứa T",
+        "chia_doi.csv": (["Đoạn", "Lưới", "Mức q", "Q (xe·phút)", "Khoảng k chứa T",
                                    "t_k → t_k+1 (phút)",
                                    "[Mới] T = b (phút)", "[Mới] Số vòng", "[Mới] Độ rộng b − a (phút)",
                                    "[Mới] Residual F(b) (xe·phút)",
                                    "[Cũ] T = điểm giữa (phút)", "[Cũ] Số vòng", "[Cũ] Độ rộng b − a (phút)",
                                    "[Cũ] Residual F(T giữa) (xe·phút)", "T mới − T cũ (phút)"], cd),
-        "sampling_summary.csv": (["Đoạn", "Lưới", "MAE (phút)", "RMSE (phút)", "E∞ (phút)", "Chỉ báo p"], ls),
-        "tolerance_study.csv": (["Đoạn", "Mức q", "tol (phút)", "Số vòng", "T (phút)",
+        "lam_thua_luoi.csv": (["Đoạn", "Lưới", "MAE (phút)", "RMSE (phút)", "E∞ (phút)", "Bậc hội tụ p ước lượng"], ls),
+        "dung_sai.csv": (["Đoạn", "Mức q", "tol (phút)", "Số vòng", "T (phút)",
                                  "|T(tol) − T(tol chính thức)| (phút)", "Residual F(T) (xe·phút)"], ds),
     }
 
@@ -441,20 +476,20 @@ def ghi_ket_qua(bang):
     # Ghi từng bảng ra file CSV trong thư mục results
     for ten, (head, rows) in bang.items():
         write_csv(ten, head, rows)
-        print("Đã ghi results/%s (%d dòng)" % (ten, len(rows)))
+        print("Đã ghi %s (%d dòng)" % (duong_dan_kq(ten).relative_to(ROOT).as_posix(), len(rows)))
 
 
 # 5.2: In ra terminal các bảng kết quả và dòng so sánh hai nguồn biến động
 
 def in_bang(bang, cfg):
     tol = cfg["bisection"]["tol_minutes"]
-    _, tp = bang["integral_summary.csv"]
+    _, tp = bang["tich_phan.csv"]
     print("\n== (1) TÍCH PHÂN: tổng tải mỗi lưới ==")
     print("%-4s %-4s %5s %12s %14s %10s" % ("Đoạn", "Lưới", "Mốc", "Phủ (phút)", "I_tot (xe·ph)", "TB (xe)"))
     for r in tp:
         print("%-4s %-4s %5s %12.4f %14.4f %10.4f" % (r[0], r[1], r[2], float(r[3]), float(r[4]), float(r[5])))
 
-    _, cd = bang["bisection_results.csv"]
+    _, cd = bang["chia_doi.csv"]
     print("\n== (2) CHIA ĐÔI (tol = %g phút) ==" % tol)
     print("     Mới: T = b, dừng khi b − a <= tol/2   |   Cũ: T = điểm giữa, dừng khi b − a <= tol")
     print("%-4s %-4s %-4s %4s | %13s %5s %10s %10s | %13s %5s %10s %10s" % (
@@ -463,20 +498,20 @@ def in_bang(bang, cfg):
         print("%-4s %-4s %-4s %4s | %13.6f %5s %10s %10s | %13.6f %5s %10s %10s" % (
             r[0], r[1], r[2], r[4], float(r[6]), r[7], r[8], r[9], float(r[10]), r[11], r[12], r[13]))
 
-    _, ls = bang["sampling_summary.csv"]
+    _, ls = bang["lam_thua_luoi.csv"]
     print("\n== (3) LÀM THƯA LƯỚI: độ lệch T so với lưới gốc f1 (phút) ==")
     print("%-4s %-10s %9s %9s %9s %8s" % ("Đoạn", "Lưới", "MAE", "RMSE", "E∞", "p"))
     for r in ls:
         print("%-4s %-10s %9s %9s %9s %8s" % tuple(r))
 
-    _, ds = bang["tolerance_study.csv"]
+    _, ds = bang["dung_sai.csv"]
     print("\n== (4) DUNG SAI: |T(tol) − T(%g)| trên lưới f1 (phút) ==" % tol)
     print("%-4s %-4s %8s %6s %12s" % ("Đoạn", "q", "tol", "Vòng", "Độ lệch"))
     for r in ds:
         print("%-4s %-4s %8s %6s %12s" % (r[0], r[1], r[2], r[3], r[5]))
 
     # So sánh: biến động lớn nhất do lấy mẫu với biến động do dung sai chính thức
-    lay_mau = max(float(r[4]) for r in ls if r[1] != "chỉ báo p")
+    lay_mau = max(float(r[4]) for r in ls if r[1] != "bậc hội tụ p ước lượng")
     min_hon = [float(r[5]) for r in ds if float(r[2]) < tol]       # các mức mịn hơn tol chính thức
     dung_sai = max(min_hon) if min_hon else tol / 2                 # không có thì dùng cận tol/2
     print("\n== SO SÁNH (Bước 5) ==")
@@ -487,7 +522,7 @@ def in_bang(bang, cfg):
         print("   không phải bởi thuật toán chia đôi.")
     else:
         print("=> Hai nguồn biến động cùng bậc, cần xem thêm.")
-    print("Lưu ý: nhãn là prelabel -> kết quả SƠ BỘ; chỉ báo p trên dữ liệu có nhiễu chỉ để tham khảo.")
+    print("Lưu ý: còn ảnh chưa nghiệm thu -> kết quả SƠ BỘ; bậc hội tụ p ước lượng trên dữ liệu có nhiễu chỉ để tham khảo.")
 
 
 # 5.3: Menu tính riêng (gom các hàm thử của Phần 2-4)

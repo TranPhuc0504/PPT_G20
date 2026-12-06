@@ -1,7 +1,7 @@
-"""Chuẩn bị dữ liệu (Đề 20): từ analysis_snapshot.csv tạo lưới f1, f2, f4 cho đoạn A, B.
+"""Chuẩn bị dữ liệu (Đề 20): từ analysis_snapshot_updated.csv tạo lưới f1, f2, f4 cho đoạn A, B.
 
 Chạy: python src\\chuan_bi_du_lieu.py
-Ghi: data/segment_A.csv, data/segment_B.csv, data/grid_*_timestamps_f*.csv, results/data_validation.csv
+Ghi: data/segment_A.csv, data/segment_B.csv, data/grid_*_timestamps_f*.csv, results/kiem_tra_du_lieu/kiem_tra_du_lieu.csv
 """
 import csv
 import statistics
@@ -10,6 +10,9 @@ from datetime import datetime
 from mo_hinh import ROOT, data_dir, load_config, write_csv
 
 LOI, CANH_BAO, THONG_TIN = "LỖI", "CẢNH BÁO", "THÔNG TIN"
+LOAI_NHAN = {"human_verified": "Đã nghiệm thu",
+             "reviewed_pending_acceptance": "Đã rà soát, chờ nghiệm thu",
+             "unreviewed_prelabel": "Nhãn máy, chưa rà soát"}
 
 
 # 1. Đọc một đoạn từ snapshot
@@ -49,8 +52,12 @@ def kiem_tra(rows, t, y, cfg):
     kq.append(("Số ảnh có số xe âm hoặc trống", xau, "OK" if xau == 0 else LOI))
     kq.append(("Độ dài đoạn (phút)", round(t[-1], 4), THONG_TIN))
     kq.append(("Số xe trung bình các ảnh (xe)", round(statistics.mean(y), 2), THONG_TIN))
-    nhan = ";".join(sorted(set(r["label_status"] for r in rows)))
-    kq.append(("Trạng thái nhãn", nhan, "OK" if nhan == "human_verified" else CANH_BAO))   # prelabel -> sơ bộ
+        # Đếm số ảnh theo từng loại nhãn: chỉ để báo cáo, KHÔNG lọc dòng (dùng đủ mọi ảnh của đoạn)
+    dem = {}
+    for r in rows:
+        dem[r["label_status"]] = dem.get(r["label_status"], 0) + 1
+    for k in sorted(dem):
+        kq.append(("Số ảnh nhãn %s" % k, dem[k], LOAI_NHAN.get(k, k)))
     return kq
 
 
@@ -65,9 +72,9 @@ def lam_thua(t, y, f):
 
 def main():
     cfg = load_config()
-    snap = ROOT / cfg["snapshot_path"]                          # data/analysis_snapshot.csv
+    snap = ROOT / cfg["snapshot_path"]                          # data/analysis_snapshot_updated.csv
     if not snap.exists():
-        raise SystemExit("Không thấy %s. Chép shared/analysis_snapshot.csv vào thư mục data/." % snap)
+        raise SystemExit("Không thấy %s. Chép shared/analysis_snapshot_updated.csv vào thư mục data/." % snap)
     bao_cao, co_loi = [], False
     for seg in cfg["segments"]:
         rows, t, y = doc_doan(snap, seg)
@@ -90,14 +97,14 @@ def main():
                 w.writerows(zip(g, yg))
             bao_cao.append((seg, "Lưới f%d: số mốc" % f, len(g), "OK" if len(g) >= 2 else LOI))
             bao_cao.append((seg, "Lưới f%d: đầu..cuối (phút)" % f, "%.4f..%.4f" % (g[0], g[-1]), THONG_TIN))
-    write_csv("data_validation.csv", ["Đoạn", "Kiểm tra", "Giá trị", "Mức"], bao_cao)
+    write_csv("kiem_tra_du_lieu.csv", ["Đoạn", "Kiểm tra", "Giá trị", "Mức"], bao_cao)
     print("%-4s %-34s %-22s %s" % ("Đoạn", "Kiểm tra", "Giá trị", "Mức"))
     for r in bao_cao:
         print("%-4s %-34s %-22s %s" % r)
     if co_loi:
-        raise SystemExit("\nCÓ LỖI: xem results/data_validation.csv. Không chạy bước sau.")
+        raise SystemExit("\nCÓ LỖI: xem results/kiem_tra_du_lieu/kiem_tra_du_lieu.csv. Không chạy bước sau.")
     print("\nDữ liệu hợp lệ. Đã ghi data/segment_*.csv và data/grid_*_timestamps_f*.csv")
-    print("LƯU Ý: nhãn là prelabel -> mọi kết quả là SƠ BỘ.")
+    print("LƯU Ý: dùng đủ mọi ảnh, không lọc theo label_status; còn ảnh chưa nghiệm thu -> kết quả là SƠ BỘ.")
 
 
 if __name__ == "__main__":

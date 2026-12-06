@@ -1,0 +1,35 @@
+﻿Mục,Kết quả (chép từ file kiểm định của GV)
+Nhóm,G20
+Gói nộp,TRAFFIC_G20_reviewed_v2
+Trạng thái audit,FINALIZED — Đã chốt (GV phê duyệt)
+Phạm vi kiểm định,Mẫu phân tầng 40 / 100 ảnh (đối chiếu toàn gói nộp)
+Micro-F1@0.50 (KTC 95%),0.9709  [0.959; 0.982]
+Micro-F1@0.75,0.6609
+Precision / Recall @0.50,0.9695 / 0.9722
+TP / FP / FN @0.50,1400 / 44 / 40
+NegFP,N/A (không có ảnh âm tính trong mẫu kiểm định)
+Mức đề xuất,Cận chuẩn
+Mức đã chốt,Cận chuẩn
+Lý do,"F1 ≥ 0.95 nhưng chưa qua: F1@0.75 = 0.661 < 0.85; P/R lớp truck ≥ 0.90 (P=0.927 R=0.844, n=45) · Lớp <30 đối tượng (PDF E.1.5): bus — không tự đánh trượt cổng P/R"
+Phương pháp tính,Kết quả kiểm định Đợt 1 do Giảng viên chốt trên mẫu đại diện (40–50 ảnh/nhóm) kết hợp kiểm tra QC toàn bộ gói nộp.
+CỔNG CHẤT LƯỢNG E.2,Kết quả
+Micro-F1@0.50 ≥ 0.95,✓ Đạt — 0.971
+Micro-F1@0.75 ≥ 0.85,✗ Không đạt — 0.661
+P/R lớp 2-wheel ≥ 0.90,"✓ Đạt — P=0.973 R=0.977, n=1076"
+P/R lớp bus ≥ 0.90,"⚠ Chưa đủ bằng chứng — P=0.828 R=0.889, n=27"
+P/R lớp car ≥ 0.90,"✓ Đạt — P=0.976 R=0.983, n=292"
+P/R lớp truck ≥ 0.90,"✗ Không đạt — P=0.927 R=0.844, n=45"
+Ảnh âm tính,⚠ Chưa đủ bằng chứng — 0/0 (mẫu chưa có ảnh âm)
+QC và manifest gốc,✓ Đạt — Đạt (0 lỗi dữ liệu thật)
+THEO LỚP (IoU 0.50),TP / FP / FN · Precision · Recall · số đối tượng
+2-wheel,1051 / 29 / 25 · P=0.9731 · R=0.9768 · 1076 đối tượng
+bus,24 / 5 / 3 · P=0.8276 · R=0.8889 · 27 đối tượng
+car,287 / 7 / 5 · P=0.9762 · R=0.9829 · 292 đối tượng
+truck,38 / 3 / 7 · P=0.9268 · R=0.8444 · 45 đối tượng
+"Rubric GĐ1 — Thống nhất 6,0đ (quy đổi ×1,5 từ PDF 4,0đ)",Điểm / Trần tối đa
+A / 1.05,Đang tổng hợp
+B / 0.90,Đang tổng hợp
+C / 3.00,"Trần tối đa 3.00/3.00 (theo F1@0,50)"
+D / 0.75,Đang tổng hợp
+E / 0.30,Đang tổng hợp
+Tổng GĐ1 / 6.00,"Cập nhật sau khi ghép đủ điểm A–E (GĐ2 = 4,00đ; Tổng = 10,00đ)"

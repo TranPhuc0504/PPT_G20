@@ -1,0 +1,9 @@
+﻿Đoạn,Nguồn sai số,Cách đo,MAE (phút),RMSE (phút),E∞ (phút)
+A,Thuật toán (dung sai chia đôi),cận lý thuyết |T − T*| ≤ tol/2,,,5.000e-07
+A,Lấy mẫu (làm thưa f2),"T(f2) − T(f1), cùng Q",1.5300,1.6125,2.0787
+A,Lấy mẫu (làm thưa f4),"T(f4) − T(f1), cùng Q",5.4899,5.7585,7.7573
+A,Dữ liệu (nhãn ban đầu → nghiệm thu),"T(nghiệm thu) − T(ban đầu), cùng lưới",0.6645,0.7534,1.1207
+B,Thuật toán (dung sai chia đôi),cận lý thuyết |T − T*| ≤ tol/2,,,5.000e-07
+B,Lấy mẫu (làm thưa f2),"T(f2) − T(f1), cùng Q",2.4943,2.7718,4.0241
+B,Lấy mẫu (làm thưa f4),"T(f4) − T(f1), cùng Q",2.0406,2.3523,3.6733
+B,Dữ liệu (nhãn ban đầu → nghiệm thu),"T(nghiệm thu) − T(ban đầu), cùng lưới",0.2073,0.3251,0.5608

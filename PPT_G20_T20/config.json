@@ -2,7 +2,11 @@
   "topic": "De tai 20 - Thoi diem dat chi so tai tich luy",
   "seed": 2026,
   "dtype": "float64",
-  "snapshot_path": "data/analysis_snapshot.csv",
+  "snapshot_path": "data/analysis_snapshot_updated.csv",
+  "doi_chieu_snapshot": {
+    "ban_dau": "data/analysis_snapshot.csv",
+    "nghiem_thu": "data/analysis_snapshot_updated.csv"
+  },
   "segments": [
     "A",
     "B"

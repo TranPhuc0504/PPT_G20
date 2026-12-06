@@ -1,0 +1,19 @@
+﻿Chỉ số,Giá trị,Ghi chú
+Số ảnh,1.195,ảnh có trong review_log
+Số dòng review_log,1.233,gồm cả các dòng revision sửa lại
+Ảnh có sửa lại (revision ≥ 2),38,
+Khung thêm (prelabel sót xe),7.768,"so với prelabel, dòng mới nhất mỗi ảnh"
+Khung xóa (prelabel thừa),6.851,
+Khung sửa,12.187,đổi lớp và/hoặc chỉnh khung (1 khung có thể có cả hai)
+  trong đó đổi lớp,581,
+  trong đó chỉnh vị trí/kích thước,11.809,
+Tổng lệch đếm (thêm − xóa),+917,>0: prelabel đếm thiếu
+Lệch đếm mỗi ảnh: MAE,"5,25","xe/ảnh, MAE = trung bình |thêm − xóa|"
+Lệch đếm mỗi ảnh: RMSE,"7,16",xe/ảnh
+Lệch lớn nhất (thiếu),28,xe
+Lệch lớn nhất (thừa),35,xe
+Ảnh prelabel đếm thiếu,622,
+Ảnh prelabel đếm thừa,486,
+Ảnh prelabel đếm đúng tổng,87,tổng đúng nhưng vẫn có thể sai khung/lớp
+Kiểm chéo nội bộ: ảnh kiểm / disagree,120 / 36,"30,0% ảnh có lỗi sau lần rà đầu"
+Kiểm chéo liên nhóm: ảnh kiểm / disagree,30 / 10,"33,3% ảnh có lỗi sau lần rà đầu"

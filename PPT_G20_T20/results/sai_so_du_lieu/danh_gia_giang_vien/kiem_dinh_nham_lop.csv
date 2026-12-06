@@ -1,0 +1,9 @@
+﻿Nhóm gán,Lớp đúng (GV),Số khung
+bus,truck,4
+car,truck,3
+car,2-wheel,2
+truck,bus,2
+bus,car,1
+car,bus,1
+2-wheel,car,1
+truck,car,1

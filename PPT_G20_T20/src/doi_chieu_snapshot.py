@@ -16,9 +16,11 @@ Cách làm:
   3. Ảnh hưởng lên T: GIỮ NGUYÊN mốc thời gian của đoạn A/B ban đầu, chỉ thay số xe của ảnh ghép được
      bằng số nghiệm thu, rồi chạy lại đúng code tự viết (cumulative, bisect). Nhờ giữ lưới, ΔT chỉ do nhãn.
   4. Đặt cạnh 2 nguồn sai số còn lại: dung sai thuật toán (cận tol/2) và lấy mẫu (làm thưa f2, f4).
+  5. Làm thưa lưới trên CẢ HAI snapshot (cùng cách làm thưa của chuan_bi_du_lieu.py, cùng code tự viết):
+     so sai số lấy mẫu (MAE, RMSE, E∞ của f2, f4 so với f1 và bậc p) giữa bản ban đầu và bản nghiệm thu.
 
-Ghi (chỉ khi có snapshot nghiệm thu): results/data_error_images.csv, data_error_summary.csv,
-data_error_T.csv, data_error_sources.csv
+Ghi (chỉ khi có snapshot nghiệm thu) vào results/sai_so_du_lieu/doi_chieu_snapshot/: sai_so_du_lieu_tung_anh.csv, sai_so_du_lieu_dem_xe.csv,
+sai_so_du_lieu_thoi_diem_T.csv, so_sanh_3_nguon_sai_so.csv, doi_chieu_lam_thua.csv
 """
 import argparse
 import csv
@@ -26,7 +28,9 @@ import sys
 
 import numpy as np
 
-from chuan_bi_du_lieu import doc_doan
+from chuan_bi_du_lieu import doc_doan, lam_thua
+import math
+
 from mo_hinh import (DTYPE, ROOT, bisect, check_grid, cumulative, khao_sat_lam_thua, load_config, metrics,
                      q_levels, write_csv)
 
@@ -178,7 +182,50 @@ def so_nguon(cfg, dT):
     return bang
 
 
-# ==== Phần 4: chạy ====
+# ==== Phần 4: làm thưa lưới trên cả hai snapshot ====
+
+def sai_so_lam_thua(cfg, path, seg):
+    # Giống khao_sat_lam_thua (mo_hinh.py) nhưng lưới lấy thẳng từ snapshot đã cho, không đọc data/grid_*.csv
+    tol, mx = cfg["bisection"]["tol_minutes"], cfg["bisection"]["max_iter"]
+    _, t, y = doc_doan(path, seg)
+    luoi = {}
+    for f in cfg["thin_factors"]:
+        tf, yf = lam_thua(t, y, f)                          # cùng cách làm thưa của chuan_bi_du_lieu.py
+        tf, yf = np.asarray(tf, dtype=DTYPE), np.asarray(yf, dtype=DTYPE)
+        check_grid(tf, yf)
+        luoi[f] = (tf, yf, cumulative(tf, yf))
+    t1, y1, I1 = luoi[1]
+    Qs = q_levels(float(I1[-1]), cfg["q_fractions"])        # Q chốt từ lưới gốc f1 của chính snapshot đó
+    Tref = [bisect(t1, y1, I1, Q, tol, mx)["T"] for Q in Qs]
+    sai_so = {}
+    for f in cfg["thin_factors"]:
+        if f == 1:
+            continue
+        t_, y_, I_ = luoi[f]
+        if any(Q > I_[-1] for Q in Qs):                      # lưới thưa không đạt được Q: không tính
+            continue
+        sai_so[f] = metrics([bisect(t_, y_, I_, Q, tol, mx)["T"] - Tr for Q, Tr in zip(Qs, Tref)])
+    p = float("nan")
+    if 2 in sai_so and 4 in sai_so and sai_so[2][2] > 0 and sai_so[4][2] > 0:
+        p = math.log2(sai_so[4][2] / sai_so[2][2])
+    return sai_so, p
+
+
+def doi_chieu_lam_thua(cfg, p_truoc, p_sau):
+    bang = []
+    for seg in cfg["segments"]:
+        s0, p0 = sai_so_lam_thua(cfg, p_truoc, seg)
+        s1, p1 = sai_so_lam_thua(cfg, p_sau, seg)
+        for f in sorted(set(s0) | set(s1)):
+            a = ["%.4f" % x for x in s0[f]] if f in s0 else ["", "", ""]
+            b = ["%.4f" % x for x in s1[f]] if f in s1 else ["", "", ""]
+            d = "%+.4f" % (s1[f][2] - s0[f][2]) if f in s0 and f in s1 else ""
+            bang.append([seg, "f%d" % f] + a + [""] + b + ["", d])
+        bang.append([seg, "bậc hội tụ p ước lượng", "", "", "", "%.3f" % p0, "", "", "", "%.3f" % p1, ""])
+    return bang
+
+
+# ==== Phần 5: chạy ====
 
 def main():
     ap = argparse.ArgumentParser(description="Đề 20: sai số dữ liệu - đối chiếu hai snapshot")
@@ -201,6 +248,7 @@ def main():
     dem = tong_hop_dem(cfg, theo_doan, anh)
     bang_T, dT = anh_huong_T(cfg, truoc, sau, p_truoc)
     nguon = so_nguon(cfg, dT)
+    lam_thua_2 = doi_chieu_lam_thua(cfg, p_truoc, p_sau)
     trang_thai = sorted(set(r.get("label_status", "") for r in sau.values()))
 
     print("Ban đầu  : %s (%d ảnh)" % (p_truoc.relative_to(ROOT).as_posix(), len(truoc)))
@@ -223,24 +271,35 @@ def main():
     print("%-5s %-38s %10s %10s %10s" % ("Đoạn", "Nguồn", "MAE", "RMSE", "E∞"))
     for r in nguon:
         print("%-5s %-38s %10s %10s %10s" % (r[0], r[1], r[3], r[4], r[5]))
+    print("\n(4) Sai số do làm thưa lưới trên hai snapshot: E∞ (phút) và bậc p")
+    print("%-5s %-24s %14s %14s %12s" % ("Đoạn", "Lưới", "Ban đầu", "Nghiệm thu", "Chênh"))
+    for r in lam_thua_2:
+        if r[1].startswith("f"):
+            print("%-5s %-24s %14s %14s %12s" % (r[0], r[1], r[4], r[8], r[10]))
+        else:
+            print("%-5s %-24s %14s %14s %12s" % (r[0], "bậc p", r[5], r[9], ""))
 
     if a.tu_kiem:
         lech = max([abs(float(r[9])) for r in bang_T] + [float(r[7]) for r in dem if r[7] not in ("", None)])
         print("\nTỰ KIỂM: %s (lệch lớn nhất %g). Không ghi file." % ("ĐẠT" if lech == 0 else "KHÔNG ĐẠT", lech))
         return
-    write_csv("data_error_images.csv",
+    write_csv("sai_so_du_lieu_tung_anh.csv",
               ["Đoạn", "image_id", "timestamp", "t (phút)", "Ghép", "label_status (nghiệm thu)",
                "Tổng số xe ban đầu", "Tổng số xe nghiệm thu"] + ["Δ %s (xe)" % ten for _, ten in LOP], anh)
-    write_csv("data_error_summary.csv",
+    write_csv("sai_so_du_lieu_dem_xe.csv",
               ["Đoạn", "Lớp", "Số ảnh so", "Số ảnh lệch", "Lệch trung bình có dấu (xe)", "MAE (xe)", "RMSE (xe)",
                "E∞ (xe)", "Ảnh lệch nhiều nhất (image_id)"], dem)
-    write_csv("data_error_T.csv",
+    write_csv("sai_so_du_lieu_thoi_diem_T.csv",
               ["Đoạn", "Mức q", "I_tot ban đầu (xe·phút)", "I_tot nghiệm thu (xe·phút)", "ΔI_tot (%)",
                "Q ban đầu (xe·phút)", "Q nghiệm thu (xe·phút)", "T ban đầu (phút)", "T nghiệm thu (phút)",
                "ΔT (phút)"], bang_T)
-    write_csv("data_error_sources.csv",
+    write_csv("so_sanh_3_nguon_sai_so.csv",
               ["Đoạn", "Nguồn sai số", "Cách đo", "MAE (phút)", "RMSE (phút)", "E∞ (phút)"], nguon)
-    print("\nĐã ghi results/data_error_images.csv, data_error_summary.csv, data_error_T.csv, data_error_sources.csv")
+    write_csv("doi_chieu_lam_thua.csv",
+              ["Đoạn", "Lưới", "[Ban đầu] MAE (phút)", "[Ban đầu] RMSE (phút)", "[Ban đầu] E∞ (phút)",
+               "[Ban đầu] Bậc p", "[Nghiệm thu] MAE (phút)", "[Nghiệm thu] RMSE (phút)",
+               "[Nghiệm thu] E∞ (phút)", "[Nghiệm thu] Bậc p", "ΔE∞ = nghiệm thu − ban đầu (phút)"], lam_thua_2)
+    print("\nĐã ghi vào results/sai_so_du_lieu/doi_chieu_snapshot/: sai_so_du_lieu_tung_anh.csv, sai_so_du_lieu_dem_xe.csv, sai_so_du_lieu_thoi_diem_T.csv, so_sanh_3_nguon_sai_so.csv, doi_chieu_lam_thua.csv")
 
 
 if __name__ == "__main__":

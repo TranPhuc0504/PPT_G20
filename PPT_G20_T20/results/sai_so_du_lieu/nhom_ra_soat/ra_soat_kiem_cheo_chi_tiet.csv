@@ -1,0 +1,47 @@
+﻿image_id,Kiểm chéo,Người kiểm,Loại lỗi,Mô tả của người kiểm,"Gợi ý ca DEC (máy gợi ý, nhóm xác nhận)"
+5c1d8febd52702e3e89464c9be2f9676a7ebea92117e31e3b04c28994b477654,nội bộ,G20_SV01,missing,Sót xe bus,"Sót xe (DEC-02 hoặc DEC-04, xem ảnh)"
+335e60524a5fd93757ced4b5525b2e096c633bd4f33ae2686fd52c8a61906788,nội bộ,G20_SV01,duplicate,Xe máy bị trùng,Khung trùng
+f6943035bafb9866dd8a3968ad7c1d772f8fb0efb7cce344bc4fd70fb6dbbe93,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+d6d79401e4fea4db67d08c30332f3a1984b400bdb0a27b6aac4f8e9ccd99d4ca,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+08ac8ee878732af9e1f78fa55c80ae90f495e2e618813895055a3d5654b3cc5a,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+56072f04e05c95808f0db44c13a4f690c5182e91d6f7a0246048f849b371f9e9,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+652515609c1054781c8d26704c7c647579cf5450a35e2681960142ff130b8166,nội bộ,G20_SV01,missing,Sót car,"Sót xe (DEC-02 hoặc DEC-04, xem ảnh)"
+7ae85da7ac970a6ce596a8b6a7f4b9cb97640df2dcaa42247557adf185cd0910,nội bộ,G20_SV01,class,Sai lớp truck sang bus,DEC-06
+47fe091921d3d559c4b75a366e0d3ab3919267807fec363fe982637e02ee8a08,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+34721640ceb87acffdfd7ca671184aa3289bd1ae48491c646961c653530a4a50,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+9ef88c4f14c28439bec4967f56128e1b10b6842e85ba8eba43f21ec86c67b01f,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+5787873a9e984f1c8e7d8cc99619054e2ff61cd1c7e7a263e23c2392eb49c3e1,nội bộ,G20_SV01,geometry,Xe máy bao hết người,DEC-03
+d5cd63430174c9ee600afaf4fd2f834c85396a3cc449d2e9848410878f83421a,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+34e79606c34b2aed9cbe6e566d9cf1d10825f9ac4095c66811e240da10854a17,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+77c40cd257c90ef63defbee51af41ddcbda51f02d2588be9b61a2a9a34e97d97,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+035ed9f5e6f3d42e27942453f8acf50c60eaab6bdc2dfe6ad4d26ef8518e4d3a,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+0932faa6d7ab83e686aab02e72d8c3b71d45ead2ff1f0e07d88739547987b31b,nội bộ,G20_SV02,class,Sai lớp car và truck,DEC-06
+6fb6fa73e59de72f88ac3cc20a7fd42c2dcd9a3f21523a67292b2da0b6429ddf,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+9ee4928d7acf3f0794f91016db0a2323db123b97b4aad320dd593cfcccfec512,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+a8fbeac17a7efefbd744b9bb9af55f8bcc5f413f4bf9084cd4d756cb4a543dcd,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+a2f897cb6b1852de801e3fc14f683b74b87e2c8c9dd02e26f91d98967a266098,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+53843d1063f3cf552fdef17ba7f82cd6abfd7abf6ac47de04066c133b50bf2c8,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+b8f4036d5a67c96fa8b7516789b0b34d1b1c7b1443de656a58eb2d3aca29119c,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+7e1ad506fa17791b13e29ab29b8978d334a69d9417166836bbaec15a4a542d9e,nội bộ,G20_SV02,geometry,Xe máy bao hết người,DEC-03
+77c4c363d14bfdd6acd8f8bfdba1ce9f728fe3dd25a9fdb45fb53f4f5702275a,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+53bff59365c1dda5f28be95b164710b933cff2afaecaaf30e71625541691161a,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+e12481e054047e33a76556e09c8438ddaa2d5d0152dde85025ee0b2f4e17b796,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+42ef9b2ac00c707f83926d3f7e9d7114390668fc1845303991f7be720df30c4c,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+e1a8f628e20376ad505b868e4d48bf9e3d09a975bcad0a0964520bb8a52e118b,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+8edb6745109bb5f6831be2c5f51022f2d594a3b20eee56e3fd936678bb8eb9d7,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+f78f931e733afb3854c6006877214bad5b7c5633e2284ee9ca02c078152ed4c2,nội bộ,G20_SV03,class,Sai lớp car,DEC-06
+089a5aac27bae88135ca2b74d570b063b1cf59b2bd42b737f77ec402915f8378,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+100eb6eab0c3a7796860595d1301754fb2e89458ea1c195c775bfec19db798a8,nội bộ,G20_SV03,extra,Dính người đi đường,Khung thừa (không phải xe)
+c85d94dfc1de1644407403092bd831a70231f2ee9a71190d3b8e59c8e2a6cb8d,nội bộ,G20_SV03,duplicate,Trùng lặp xe máy,Khung trùng
+c7648f7f755ea70693394a0070fe88f48243928168201e41c3e1fe80839f483e,nội bộ,G20_SV03,class,Sai lớp bus,DEC-06
+56509b49c1577b0d1b6f440b1db203a597a966e4f10c89b7e8a49c3fe07f4729,nội bộ,G20_SV03,geometry,Xe máy bao hết người,DEC-03
+0a859947d4ba595fd7008108522a9e0e1992dbe81709a9fcc82317b8bd73819d,liên nhóm,G19_SV01,geometry,"có vài xe máy bao cả người, có 2 xe máy cùng 1 khung",DEC-03; DEC-02
+087251e6a473fb4efa67801e7e663e7dea3da0af36fd9b06207143c7f0181ac0,liên nhóm,G19_SV02,geometry,2 xe máy còn bao người,DEC-03
+01b87b538a322f5d036776f047ed2c8680652a1045772188fcb3a2e3927faa4b,liên nhóm,G19_SV02,geometry,"1 vài xe chưa được bao sát, bị bao cả người",DEC-03
+f1f0f1cbd28205b52632ee8616c30bc681cfe1c06f91625e94a15f670fb3c491,liên nhóm,G19_SV03,missing,Thiếu 1 xe hơi,"Sót xe (DEC-02 hoặc DEC-04, xem ảnh)"
+52b9df3a19864b7d539ec19b5b2aff18ca7f9be5b5f93b68e6ff03a52f5307d5,liên nhóm,G19_SV04,geometry,xe máy còn bao người,DEC-03
+e8b4a2c6327ccedabb489dd34d74ef01906601d2b7bdbcd7c87d6e1b45dc5c08,liên nhóm,G19_SV04,geometry,3 xe máy còn bao người,DEC-03
+47800a1f888a5fdc38ceec130b0d52868f333e2b15e21ad83be9c20a8557deda,liên nhóm,G19_SV04,missing,Bị sót khoảng 3 xe máy,"Sót xe (DEC-02 hoặc DEC-04, xem ảnh)"
+7e3b4f55a09cbc5bf581349a3a98e92addb69a21e6f95d620a7dffb4f649d9f4,liên nhóm,G19_SV05,geometry,xe tải và xe hơi bao chưa sát,DEC-03
+ca8c919f96a79709a9d14099ce23a98d547b2c80d12fffa3b98fe025ad38073a,liên nhóm,G19_SV06,missing,thiếu xe hơi,"Sót xe (DEC-02 hoặc DEC-04, xem ảnh)"
+7138cd0ba05cba1e56697798a0609e46461c8b7ded513a84e8553ddf61594c7a,liên nhóm,G19_SV07,geometry,"có 1 xe máy bao cả người, 1 xe máy chưa được bao","DEC-03; Sót xe (DEC-02 hoặc DEC-04, xem ảnh)"

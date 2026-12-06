@@ -1,0 +1,83 @@
+﻿STT,Mục,Đại lượng,Đoạn,Lưới,Mức Q / mốc,Hàm tự viết,Hàm thư viện,Giá trị tự viết,Giá trị thư viện,|Chênh lệch|,Ngưỡng,Đơn vị,Kết quả
+1,1,Tổng tải I_tot,A,f1,,cumulative()[-1],numpy.trapezoid,1371.516666667,1371.516666667,< 1e-12,1e-09,xe·phút,ĐẠT
+2,1,Tổng tải I_tot,A,f2,,cumulative()[-1],numpy.trapezoid,1499.275000000,1499.275000000,< 1e-12,1e-09,xe·phút,ĐẠT
+3,1,Tổng tải I_tot,A,f4,,cumulative()[-1],numpy.trapezoid,1712.483333333,1712.483333333,< 1e-12,1e-09,xe·phút,ĐẠT
+4,1,Tổng tải I_tot,B,f1,,cumulative()[-1],numpy.trapezoid,252.550000000,252.550000000,< 1e-12,1e-09,xe·phút,ĐẠT
+5,1,Tổng tải I_tot,B,f2,,cumulative()[-1],numpy.trapezoid,276.091666667,276.091666667,< 1e-12,1e-09,xe·phút,ĐẠT
+6,1,Tổng tải I_tot,B,f4,,cumulative()[-1],numpy.trapezoid,279.441666667,279.441666667,< 1e-12,1e-09,xe·phút,ĐẠT
+7,1,Tổng tải I_tot,Kiểm chứng y=1+t,10 khoảng,,cumulative()[-1],numpy.trapezoid,1.500000000,1.500000000,< 1e-12,1e-09,xe·phút,ĐẠT
+,1,tổng hợp mục 1,,,,cumulative()[-1],numpy.trapezoid,7 phép so,7/7 ĐẠT,< 1e-12,1e-09,xe·phút,ĐẠT
+8,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),A,f1,,cumulative(),scipy.integrate.cumulative_trapezoid,"100 mốc, khớp tuyệt đối",100 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+9,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),A,f2,,cumulative(),scipy.integrate.cumulative_trapezoid,"51 mốc, khớp tuyệt đối",51 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+10,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),A,f4,,cumulative(),scipy.integrate.cumulative_trapezoid,"26 mốc, khớp tuyệt đối",26 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+11,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),B,f1,,cumulative(),scipy.integrate.cumulative_trapezoid,"100 mốc, khớp tuyệt đối",100 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+12,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),B,f2,,cumulative(),scipy.integrate.cumulative_trapezoid,"51 mốc, khớp tuyệt đối",51 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+13,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),B,f4,,cumulative(),scipy.integrate.cumulative_trapezoid,"26 mốc, khớp tuyệt đối",26 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+14,2,Dãy tích lũy I_k (mốc có sai số lớn nhất),Kiểm chứng y=1+t,10 khoảng,,cumulative(),scipy.integrate.cumulative_trapezoid,"11 mốc, khớp tuyệt đối",11 mốc,< 1e-12,1e-09,xe·phút,ĐẠT
+,2,tổng hợp mục 2,,,,cumulative(),scipy.integrate.cumulative_trapezoid,7 phép so,7/7 ĐẠT,< 1e-12,1e-09,xe·phút,ĐẠT
+15,3,Tải I(T) tại T,A,f1,25%,I_of_T(),numpy.interp + trapezoid,342.879171759,342.879171759,< 1e-12,1e-09,xe·phút,ĐẠT
+16,3,Tải I(T) tại T,A,f1,50%,I_of_T(),numpy.interp + trapezoid,685.758337361,685.758337361,< 1e-12,1e-09,xe·phút,ĐẠT
+17,3,Tải I(T) tại T,A,f1,75%,I_of_T(),numpy.interp + trapezoid,1028.637501054,1028.637501054,< 1e-12,1e-09,xe·phút,ĐẠT
+18,3,Tải I(T) tại T,A,f2,25%,I_of_T(),numpy.interp + trapezoid,374.818755526,374.818755526,< 1e-12,1e-09,xe·phút,ĐẠT
+19,3,Tải I(T) tại T,A,f2,50%,I_of_T(),numpy.interp + trapezoid,749.637505005,749.637505005,< 1e-12,1e-09,xe·phút,ĐẠT
+20,3,Tải I(T) tại T,A,f2,75%,I_of_T(),numpy.interp + trapezoid,1124.456253981,1124.456253981,< 1e-12,1e-09,xe·phút,ĐẠT
+21,3,Tải I(T) tại T,A,f4,25%,I_of_T(),numpy.interp + trapezoid,428.120835846,428.120835846,< 1e-12,1e-09,xe·phút,ĐẠT
+22,3,Tải I(T) tại T,A,f4,50%,I_of_T(),numpy.interp + trapezoid,856.241670219,856.241670219,< 1e-12,1e-09,xe·phút,ĐẠT
+23,3,Tải I(T) tại T,A,f4,75%,I_of_T(),numpy.interp + trapezoid,1284.362503965,1284.362503965,< 1e-12,1e-09,xe·phút,ĐẠT
+24,3,Tải I(T) tại T,B,f1,25%,I_of_T(),numpy.interp + trapezoid,63.137501109,63.137501109,< 1e-12,1e-09,xe·phút,ĐẠT
+25,3,Tải I(T) tại T,B,f1,50%,I_of_T(),numpy.interp + trapezoid,126.275000080,126.275000080,< 1e-12,1e-09,xe·phút,ĐẠT
+26,3,Tải I(T) tại T,B,f1,75%,I_of_T(),numpy.interp + trapezoid,189.412500798,189.412500798,< 1e-12,1e-09,xe·phút,ĐẠT
+27,3,Tải I(T) tại T,B,f2,25%,I_of_T(),numpy.interp + trapezoid,69.022916935,69.022916935,< 1e-12,1e-09,xe·phút,ĐẠT
+28,3,Tải I(T) tại T,B,f2,50%,I_of_T(),numpy.interp + trapezoid,138.045834923,138.045834923,< 1e-12,1e-09,xe·phút,ĐẠT
+29,3,Tải I(T) tại T,B,f2,75%,I_of_T(),numpy.interp + trapezoid,207.068750175,207.068750175,< 1e-12,1e-09,xe·phút,ĐẠT
+30,3,Tải I(T) tại T,B,f4,25%,I_of_T(),numpy.interp + trapezoid,69.860416771,69.860416771,< 1e-12,1e-09,xe·phút,ĐẠT
+31,3,Tải I(T) tại T,B,f4,50%,I_of_T(),numpy.interp + trapezoid,139.720834619,139.720834619,< 1e-12,1e-09,xe·phút,ĐẠT
+32,3,Tải I(T) tại T,B,f4,75%,I_of_T(),numpy.interp + trapezoid,209.581250853,209.581250853,< 1e-12,1e-09,xe·phút,ĐẠT
+33,3,Tải I(T) tại T,Kiểm chứng y=1+t,10 khoảng,Q=0.375,I_of_T(),numpy.interp + trapezoid,0.375000425,0.375000425,< 1e-12,1e-09,xe·phút,ĐẠT
+34,3,Tải I(T) tại T,Kiểm chứng y=1+t,10 khoảng,Q=0.75,I_of_T(),numpy.interp + trapezoid,0.750000407,0.750000407,< 1e-12,1e-09,xe·phút,ĐẠT
+35,3,Tải I(T) tại T,Kiểm chứng y=1+t,10 khoảng,Q=1.125,I_of_T(),numpy.interp + trapezoid,1.125000400,1.125000400,< 1e-12,1e-09,xe·phút,ĐẠT
+,3,tổng hợp mục 3,,,,I_of_T(),numpy.interp + trapezoid,21 phép so,21/21 ĐẠT,< 1e-12,1e-09,xe·phút,ĐẠT
+36,4,Nghiệm T so với nghiệm đúng,A,f1,25%,"bisect(), T = b",numpy.searchsorted + roots,17.551397060,17.551396906,1.544e-07,5e-07,phút,ĐẠT
+37,4,Nghiệm T so với nghiệm đúng,A,f1,50%,"bisect(), T = b",numpy.searchsorted + roots,36.322402898,36.322402732,1.660e-07,5e-07,phút,ĐẠT
+38,4,Nghiệm T so với nghiệm đúng,A,f1,75%,"bisect(), T = b",numpy.searchsorted + roots,53.905927346,53.905927286,5.975e-08,5e-07,phút,ĐẠT
+39,4,Nghiệm T so với nghiệm đúng,A,f2,25%,"bisect(), T = b",numpy.searchsorted + roots,17.730351511,17.730351321,1.898e-07,5e-07,phút,ĐẠT
+40,4,Nghiệm T so với nghiệm đúng,A,f2,50%,"bisect(), T = b",numpy.searchsorted + roots,37.711879933,37.711879732,2.018e-07,5e-07,phút,ĐẠT
+41,4,Nghiệm T so với nghiệm đúng,A,f2,75%,"bisect(), T = b",numpy.searchsorted + roots,55.992424904,55.992424729,1.748e-07,5e-07,phút,ĐẠT
+42,4,Nghiệm T so với nghiệm đúng,A,f4,25%,"bisect(), T = b",numpy.searchsorted + roots,18.541832977,18.541832733,2.431e-07,5e-07,phút,ĐẠT
+43,4,Nghiệm T so với nghiệm đúng,A,f4,50%,"bisect(), T = b",numpy.searchsorted + roots,40.082786524,40.082786287,2.373e-07,5e-07,phút,ĐẠT
+44,4,Nghiệm T so với nghiệm đúng,A,f4,75%,"bisect(), T = b",numpy.searchsorted + roots,56.381585578,56.381585423,1.546e-07,5e-07,phút,ĐẠT
+45,4,Nghiệm T so với nghiệm đúng,B,f1,25%,"bisect(), T = b",numpy.searchsorted + roots,11.582291944,11.582291667,2.773e-07,5e-07,phút,ĐẠT
+46,4,Nghiệm T so với nghiệm đúng,B,f1,50%,"bisect(), T = b",numpy.searchsorted + roots,24.465231901,24.465231852,4.949e-08,5e-07,phút,ĐẠT
+47,4,Nghiệm T so với nghiệm đúng,B,f1,75%,"bisect(), T = b",numpy.searchsorted + roots,35.948563655,35.948563514,1.403e-07,5e-07,phút,ĐẠT
+48,4,Nghiệm T so với nghiệm đúng,B,f2,25%,"bisect(), T = b",numpy.searchsorted + roots,11.843252792,11.843252720,7.195e-08,5e-07,phút,ĐẠT
+49,4,Nghiệm T so với nghiệm đúng,B,f2,50%,"bisect(), T = b",numpy.searchsorted + roots,23.660649432,23.660649265,1.670e-07,5e-07,phút,ĐẠT
+50,4,Nghiệm T so với nghiệm đúng,B,f2,75%,"bisect(), T = b",numpy.searchsorted + roots,35.900081561,35.900081523,3.729e-08,5e-07,phút,ĐẠT
+51,4,Nghiệm T so với nghiệm đúng,B,f4,25%,"bisect(), T = b",numpy.searchsorted + roots,15.337787721,15.337787698,2.291e-08,5e-07,phút,ĐẠT
+52,4,Nghiệm T so với nghiệm đúng,B,f4,50%,"bisect(), T = b",numpy.searchsorted + roots,25.384579802,25.384579491,3.114e-07,5e-07,phút,ĐẠT
+53,4,Nghiệm T so với nghiệm đúng,B,f4,75%,"bisect(), T = b",numpy.searchsorted + roots,36.042872053,36.042871935,1.180e-07,5e-07,phút,ĐẠT
+54,4,Nghiệm T so với nghiệm đúng,Kiểm chứng y=1+t,10 khoảng,Q=0.375,"bisect(), T = b",numpy.searchsorted + roots,0.322875977,0.322875656,3.210e-07,5e-07,phút,ĐẠT
+55,4,Nghiệm T so với nghiệm đúng,Kiểm chứng y=1+t,10 khoảng,Q=0.75,"bisect(), T = b",numpy.searchsorted + roots,0.581139088,0.581138830,2.576e-07,5e-07,phút,ĐẠT
+56,4,Nghiệm T so với nghiệm đúng,Kiểm chứng y=1+t,10 khoảng,Q=1.125,"bisect(), T = b",numpy.searchsorted + roots,0.802775860,0.802775638,2.221e-07,5e-07,phút,ĐẠT
+,4,tổng hợp mục 4,,,,"bisect(), T = b",numpy.searchsorted + roots,21 phép so,21/21 ĐẠT,3.210e-07,5e-07,phút,ĐẠT
+57,5,Nghiệm T so với chia đôi thư viện,A,f1,25%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),17.551397060,17.551396550,5.101e-07,1e-06,phút,ĐẠT
+58,5,Nghiệm T so với chia đôi thư viện,A,f1,50%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),36.322402898,36.322402388,5.101e-07,1e-06,phút,ĐẠT
+59,5,Nghiệm T so với chia đôi thư viện,A,f1,75%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),53.905927346,53.905927601,2.551e-07,1e-06,phút,ĐẠT
+60,5,Nghiệm T so với chia đôi thư viện,A,f2,25%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),17.730351511,17.730351511,< 1e-12,1e-06,phút,ĐẠT
+61,5,Nghiệm T so với chia đôi thư viện,A,f2,50%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),37.711879933,37.711879933,< 1e-12,1e-06,phút,ĐẠT
+62,5,Nghiệm T so với chia đôi thư viện,A,f2,75%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),55.992424904,55.992425159,2.551e-07,1e-06,phút,ĐẠT
+63,5,Nghiệm T so với chia đôi thư viện,A,f4,25%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),18.541832977,18.541832466,5.101e-07,1e-06,phút,ĐẠT
+64,5,Nghiệm T so với chia đôi thư viện,A,f4,50%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),40.082786524,40.082786779,2.551e-07,1e-06,phút,ĐẠT
+65,5,Nghiệm T so với chia đôi thư viện,A,f4,75%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),56.381585578,56.381585833,2.551e-07,1e-06,phút,ĐẠT
+66,5,Nghiệm T so với chia đôi thư viện,B,f1,25%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),11.582291944,11.582292306,3.617e-07,1e-06,phút,ĐẠT
+67,5,Nghiệm T so với chia đôi thư viện,B,f1,50%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),24.465231901,24.465232263,3.617e-07,1e-06,phút,ĐẠT
+68,5,Nghiệm T so với chia đôi thư viện,B,f1,75%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),35.948563655,35.948562931,7.235e-07,1e-06,phút,ĐẠT
+69,5,Nghiệm T so với chia đôi thư viện,B,f2,25%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),11.843252792,11.843252792,< 1e-12,1e-06,phút,ĐẠT
+70,5,Nghiệm T so với chia đôi thư viện,B,f2,50%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),23.660649432,23.660648709,7.235e-07,1e-06,phút,ĐẠT
+71,5,Nghiệm T so với chia đôi thư viện,B,f2,75%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),35.900081561,35.900081561,< 1e-12,1e-06,phút,ĐẠT
+72,5,Nghiệm T so với chia đôi thư viện,B,f4,25%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),15.337787721,15.337787721,< 1e-12,1e-06,phút,ĐẠT
+73,5,Nghiệm T so với chia đôi thư viện,B,f4,50%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),25.384579802,25.384579802,< 1e-12,1e-06,phút,ĐẠT
+74,5,Nghiệm T so với chia đôi thư viện,B,f4,75%,"bisect(), T = b",scipy.optimize.bisect (cùng tol),36.042872053,36.042872053,< 1e-12,1e-06,phút,ĐẠT
+75,5,Nghiệm T so với chia đôi thư viện,Kiểm chứng y=1+t,10 khoảng,Q=0.375,"bisect(), T = b",scipy.optimize.bisect (cùng tol),0.322875977,0.322875023,9.537e-07,1e-06,phút,ĐẠT
+76,5,Nghiệm T so với chia đôi thư viện,Kiểm chứng y=1+t,10 khoảng,Q=0.75,"bisect(), T = b",scipy.optimize.bisect (cùng tol),0.581139088,0.581139565,4.768e-07,1e-06,phút,ĐẠT
+77,5,Nghiệm T so với chia đôi thư viện,Kiểm chứng y=1+t,10 khoảng,Q=1.125,"bisect(), T = b",scipy.optimize.bisect (cùng tol),0.802775860,0.802775383,4.768e-07,1e-06,phút,ĐẠT
+,5,tổng hợp mục 5,,,,"bisect(), T = b",scipy.optimize.bisect (cùng tol),21 phép so,21/21 ĐẠT,9.537e-07,1e-06,phút,ĐẠT

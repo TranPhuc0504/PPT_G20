@@ -4,7 +4,7 @@ Chạy từ thư mục gốc:
   python src\\doi_chung_thu_vien.py          -> menu nhập số (1 chạy hết, 2-4 thử từng phép so)
   python src\\doi_chung_thu_vien.py --het    -> chạy hết, không hỏi (main.py gọi kiểu này)
 
-Ghi: results/library_check.csv (77 phép so, xếp theo 5 mục, mỗi mục có dòng tổng hợp)
+Ghi: results/kiem_chung/doi_chung_thu_vien.csv (77 phép so, xếp theo 5 mục, mỗi mục có dòng tổng hợp)
 
 Cần: numpy và scipy (python -m pip install numpy scipy). Thiếu scipy thì dừng và báo cách cài.
 File này là file DUY NHẤT được gọi hàm tính của thư viện, và CHỈ để so sánh; mọi kết quả chính vẫn
@@ -156,7 +156,7 @@ def so_sanh(cfg):
                      "%d/%d ĐẠT" % (dat, len(ds)), cuc_nho(lon), "%g" % ds[0]["nguong"], dvi,
                      "ĐẠT" if dat == len(ds) else "KHÔNG ĐẠT"])
         tong.append((so, ten, len(ds), dat, lon, ds[0]["nguong"], dvi))
-    write_csv("library_check.csv", H, rows)
+    write_csv("doi_chung_thu_vien.csv", H, rows)
     return tong
 
 
@@ -167,7 +167,7 @@ def in_tong_hop(tong):
         print("%-4s %-42s %8d %10s %14s %10s  %s" % (so, ten, n, "%d/%d" % (dat, n), cuc_nho(lon), "%g" % ng, dvi))
     n_all, d_all = sum(x[2] for x in tong), sum(x[3] for x in tong)
     print("KẾT LUẬN: %s (%d/%d phép so)" % ("ĐẠT" if n_all == d_all else "KHÔNG ĐẠT", d_all, n_all))
-    print("Đã ghi results/library_check.csv")
+    print("Đã ghi results/kiem_chung/doi_chung_thu_vien.csv")
     return n_all == d_all
 
 
@@ -192,7 +192,7 @@ def chon_bo(cfg):
 
 def thu_tich_phan(cfg):
     seg, luoi, t, y = chon_bo(cfg)
-    cumtrapz, _, _ = nap_scipy()
+    cumtrapz, _ = nap_scipy()
     I, I_tv = cumulative(t, y), cumtrapz(y, t, initial=0.0)
     lech = np.abs(I - I_tv)
     k = int(np.argmax(lech))
@@ -262,7 +262,7 @@ def thu_nghiem(cfg):
 
 def menu(cfg):
     lua_chon = {
-        "1": ("Chạy hết đối chứng (ghi results/library_check.csv)", lambda: chay_het(cfg)),
+        "1": ("Chạy hết đối chứng (ghi results/kiem_chung/doi_chung_thu_vien.csv)", lambda: chay_het(cfg)),
         "2": ("So tích phân: tổng tải và dãy tích lũy của một bộ dữ liệu", lambda: thu_tich_phan(cfg)),
         "3": ("So tải I(T) tại một T tự nhập", lambda: thu_I_T(cfg)),
         "4": ("So nghiệm T theo q tự nhập (tự viết, numpy, scipy)", lambda: thu_nghiem(cfg)),

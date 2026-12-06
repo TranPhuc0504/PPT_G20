@@ -1,0 +1,39 @@
+﻿Đoạn,Kiểm tra,Giá trị,Mức
+A,Số ảnh,100,OK
+A,Số cặp ảnh trùng thời điểm,0,OK
+A,Bước nhỏ nhất (giây),36.0,THÔNG TIN
+A,Bước trung vị h0 (giây),37.0,THÔNG TIN
+A,Bước lớn nhất (giây),74.0,THÔNG TIN
+A,Khoảng trống > 3 lần trung vị,0,OK
+A,Số lần ghi hình (recording),1,OK
+A,Số ảnh có số xe âm hoặc trống,0,OK
+A,Độ dài đoạn (phút),68.4667,THÔNG TIN
+A,Số xe trung bình các ảnh (xe),19.84,THÔNG TIN
+A,Số ảnh nhãn human_verified,24,Đã nghiệm thu
+A,Số ảnh nhãn reviewed_pending_acceptance,35,"Đã rà soát, chờ nghiệm thu"
+A,Số ảnh nhãn unreviewed_prelabel,41,"Nhãn máy, chưa rà soát"
+A,Lưới f1: số mốc,100,OK
+A,Lưới f1: đầu..cuối (phút),0.0000..68.4667,THÔNG TIN
+A,Lưới f2: số mốc,51,OK
+A,Lưới f2: đầu..cuối (phút),0.0000..68.4667,THÔNG TIN
+A,Lưới f4: số mốc,26,OK
+A,Lưới f4: đầu..cuối (phút),0.0000..68.4667,THÔNG TIN
+B,Số ảnh,100,OK
+B,Số cặp ảnh trùng thời điểm,0,OK
+B,Bước nhỏ nhất (giây),24.0,THÔNG TIN
+B,Bước trung vị h0 (giây),25.0,THÔNG TIN
+B,Bước lớn nhất (giây),50.0,THÔNG TIN
+B,Khoảng trống > 3 lần trung vị,0,OK
+B,Số lần ghi hình (recording),1,OK
+B,Số ảnh có số xe âm hoặc trống,0,OK
+B,Độ dài đoạn (phút),48.55,THÔNG TIN
+B,Số xe trung bình các ảnh (xe),5.23,THÔNG TIN
+B,Số ảnh nhãn human_verified,18,Đã nghiệm thu
+B,Số ảnh nhãn reviewed_pending_acceptance,38,"Đã rà soát, chờ nghiệm thu"
+B,Số ảnh nhãn unreviewed_prelabel,44,"Nhãn máy, chưa rà soát"
+B,Lưới f1: số mốc,100,OK
+B,Lưới f1: đầu..cuối (phút),0.0000..48.5500,THÔNG TIN
+B,Lưới f2: số mốc,51,OK
+B,Lưới f2: đầu..cuối (phút),0.0000..48.5500,THÔNG TIN
+B,Lưới f4: số mốc,26,OK
+B,Lưới f4: đầu..cuối (phút),0.0000..48.5500,THÔNG TIN

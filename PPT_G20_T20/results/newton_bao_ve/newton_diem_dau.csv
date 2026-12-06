@@ -1,0 +1,7 @@
+﻿Đoạn,Mức q,Số vòng (tỉ lệ q),Fallback (tỉ lệ q),Số vòng (giữa đoạn),Fallback (giữa đoạn),Số vòng (đầu mút b),Fallback (đầu mút b),Số vòng (đầu mút a),Fallback (đầu mút a)
+A,25%,4,0,6,0,6,0,6,0
+A,50%,5,0,5,0,6,0,6,1
+A,75%,5,0,4,0,7,0,5,1
+B,25%,2,0,3,1,5,0,5,0
+B,50%,5,0,5,0,9,0,10,0
+B,75%,5,0,6,1,6,0,7,0

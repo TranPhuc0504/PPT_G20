@@ -1,0 +1,7 @@
+﻿Ca,Tình huống (theo hướng dẫn của thầy),Cách xử lý,Kiểu sai số khi prelabel gặp ca này,Đo được từ log,Số liệu nhóm
+DEC-01,Đèn đêm chói lóa / vỡ hạt / không thấy thân xe,"Không vẽ, xóa box đoán mò",Khung thừa,Khung xóa,6.851 khung xóa (chung cho DEC-01/04/05)
+DEC-02,"Hàng xe đậu / đám đông chồng lấn, che khuất nặng",Chỉ vẽ xe rõ ranh giới,Sót xe hoặc gộp xe,Khung thêm,7.768 khung thêm
+DEC-03,"Xe 2 bánh mờ / chồng chéo, box ôm người lái","Gán 2-wheel, thu gọn box",Sai khung (hình học),Chỉnh khung,11.809 khung chỉnh
+DEC-04,Vật thể quá mờ / không chắc là phương tiện,Không vẽ,Khung thừa,Khung xóa,6.851 khung xóa (chung cho DEC-01/04/05)
+DEC-05,Xe 3 bánh / xe ba gác (ngoài 4 lớp),"Loại trừ, xóa box",Khung thừa,Khung xóa,6.851 khung xóa (chung cho DEC-01/04/05)
+DEC-06,Phân biệt car / bus / truck khi mờ hoặc góc đứng,So tỷ lệ thân và bối cảnh,Sai lớp,Đổi lớp,581 khung đổi lớp

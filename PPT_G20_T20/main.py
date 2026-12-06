@@ -4,19 +4,22 @@ Chạy (mở cmd tại thư mục gói, nơi có config.json):
     python main.py
 
 Thứ tự (mỗi bước là một chương trình trong src/, gọi bằng đường dẫn tương đối):
-    1. src/chuan_bi_du_lieu.py   đọc data/analysis_snapshot.csv, kiểm tra, tạo lưới đoạn A/B (f1, f2, f4)
-    2. src/mo_hinh.py --het      tích phân hình thang + chia đôi, khảo sát làm thưa lưới và dung sai
-    3. src/kiem_chung.py         kiểm chứng trên hàm y = 1 + t có nghiệm giải tích
-    4. src/newton.py             phần mở rộng: Newton có bảo vệ, so với chia đôi
-    4b. src/doi_chung_thu_vien.py Level 2: so code tự viết với numpy và scipy
-    4c. src/doi_chieu_snapshot.py sai số dữ liệu: snapshot ban đầu vs sau nghiệm thu (chưa có file thì bỏ qua)
-    5. src/ve_do_thi.py          vẽ đồ thị vào results/
-    6. src/xuat_excel.py         gom bảng vào results/ket_qua_de20.xlsx (bỏ qua nếu thiếu openpyxl)
+    1. src/chuan_bi_du_lieu.py          đọc data/analysis_snapshot_updated.csv (đủ 200 dòng, không lọc), kiểm tra, tạo lưới A/B
+    2. src/mo_hinh.py --het             tích phân hình thang + chia đôi, khảo sát làm thưa lưới và dung sai
+    3. src/kiem_chung.py                kiểm chứng trên hàm y = 1 + t có nghiệm giải tích
+    4. src/newton.py                    phần mở rộng: Newton có bảo vệ, so với chia đôi
+    5. src/doi_chung_thu_vien.py --het  Level 2: so code tự viết với numpy và scipy
+    6. src/tong_hop_sai_so_du_lieu.py   sai số dữ liệu: lệch đếm của prelabel và lỗi kiểm chéo, đọc
+                                        data/review_log.csv, data/crosscheck_log.csv (chưa có thì bỏ qua)
+    7. src/doi_chieu_snapshot.py        sai số dữ liệu: snapshot ban đầu so với sau nghiệm thu (chưa có thì bỏ qua)
+    8. src/ve_do_thi.py                 vẽ đồ thị vào results/
+    9. src/xuat_excel.py                gom bảng vào results/ket_qua_de20.xlsx (bỏ qua nếu thiếu openpyxl)
 
 Seed: lấy từ config.json (mặc định 2026) và đặt cho random, numpy, PYTHONHASHSEED. Các thuật toán của đề
 không dùng số ngẫu nhiên; seed được đặt để mọi lần chạy lại cho cùng kết quả.
 Kiểu số: float64 (config.json: "dtype").
 """
+import importlib.util
 import json
 import os
 import random
@@ -32,6 +35,7 @@ BUOC = [
     ("Kiểm chứng trên hàm y = 1 + t", ["src/kiem_chung.py"], True),
     ("Newton (mở rộng)", ["src/newton.py"], True),
     ("Đối chứng thư viện (Level 2)", ["src/doi_chung_thu_vien.py", "--het"], True),
+    ("Sai số dữ liệu: tổng hợp từ review_log", ["src/tong_hop_sai_so_du_lieu.py"], True),
     ("Sai số dữ liệu: đối chiếu snapshot", ["src/doi_chieu_snapshot.py"], True),
     ("Vẽ đồ thị", ["src/ve_do_thi.py"], True),
     ("Xuất Excel", ["src/xuat_excel.py"], False),          # không bắt buộc
@@ -44,12 +48,13 @@ def main():
     if cfg.get("dtype", "float64") != "float64":
         sys.exit("config.json: dtype phải là float64.")
     random.seed(seed)
-    try:
-        import numpy as np
-        np.random.seed(seed)
-        ver_np = np.__version__
-    except ImportError:
-        sys.exit("Thiếu numpy. Cài: python -m pip install numpy matplotlib openpyxl scipy")
+    thieu = [m for m in ("numpy", "matplotlib", "scipy", "openpyxl") if importlib.util.find_spec(m) is None]
+    if thieu:                                        # kiểm tra trước, khỏi chạy nửa chừng mới lỗi
+        sys.exit("Thiếu thư viện: %s.\nCài (một lần): python -m pip install numpy matplotlib openpyxl scipy"
+                 % ", ".join(thieu))
+    import numpy as np
+    np.random.seed(seed)
+    ver_np = np.__version__
     env = dict(os.environ, PYTHONHASHSEED=str(seed), PYTHONIOENCODING="utf-8", MPLBACKEND="Agg")
     print("Đề 20 | seed = %d | dtype = float64 | Python %s | numpy %s"
           % (seed, sys.version.split()[0], ver_np))
@@ -70,7 +75,8 @@ def main():
                 sys.exit("\nDỪNG: bước %d (%s) lỗi, mã %d." % (i, ten, r.returncode))
             print("Cảnh báo: bước %d (%s) lỗi, bỏ qua vì không bắt buộc." % (i, ten))
 
-    kq = sorted("results/" + p.name for p in (ROOT / "results").glob("*") if p.suffix in (".csv", ".xlsx", ".png"))
+        kq = sorted("results/" + p.relative_to(ROOT / "results").as_posix() for p in (ROOT / "results").rglob("*")
+                if p.suffix in (".csv", ".xlsx", ".png") and not p.name.startswith("~$"))
     print("\n" + "=" * 70)
     print("XONG sau %.1f giây: %d bảng CSV và %d hình PNG trong results/:" % (
         time.time() - t0, sum(n.endswith(".csv") for n in kq), sum(n.endswith(".png") for n in kq)))

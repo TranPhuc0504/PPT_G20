@@ -1,7 +1,7 @@
 """Kiểm chứng (Đề 20): chạy tích phân + chia đôi trên hàm biết trước đáp án y = 1 + t.
 
 Chạy: python src\\kiem_chung.py
-Ghi: results/verify_linear.csv (theo dung sai), results/verify_thin.csv (theo làm thưa lưới)
+Ghi: results/kiem_chung/kiem_chung_dung_sai.csv (theo dung sai), results/kiem_chung/kiem_chung_lam_thua.csv (theo làm thưa lưới)
 """
 import math
 
@@ -43,13 +43,13 @@ def kiem_chung(cfg):
         rows.append(["%g" % tol, "tổng hợp (T = b)", "", "", "", "", "", "", "", "", "",   # dòng tổng hợp
                      "%.3e" % mae, "%.3e" % rmse, "%.3e" % einf])
         print("  tol = %-6g MAE = %s  RMSE = %s  E∞ = %s" % (tol, sci(mae), sci(rmse), sci(einf)))
-    write_csv("verify_linear.csv",
+    write_csv("kiem_chung_dung_sai.csv",
               ["tol (phút)", "Q (xe·phút)", "T* đúng (phút)",
                "[Mới] T = b (phút)", "[Mới] Số vòng", "[Mới] |T − T*| (phút)", "[Mới] Residual F(T) (xe·phút)",
                "[Cũ] T = điểm giữa (phút)", "[Cũ] Số vòng", "[Cũ] |T − T*| (phút)", "[Cũ] Residual F(T) (xe·phút)",
                "MAE (phút)", "RMSE (phút)", "E∞ (phút)"], rows)
     print("KẾT QUẢ KIỂM CHỨNG: %s (|T − T*| <= tol/2 và F(T) >= 0 với mọi Q)" % ("ĐẠT" if dat else "KHÔNG ĐẠT"))
-    print("Đã ghi results/verify_linear.csv")
+    print("Đã ghi results/kiem_chung/kiem_chung_dung_sai.csv")
 
 
 def kiem_chung_lam_thua(cfg):
@@ -79,13 +79,13 @@ def kiem_chung_lam_thua(cfg):
             f, len(tf), I[-1], sci(E[f][0]), sci(E[f][1]), sci(E[f][2])))
     p = math.log2(E[4][2] / E[2][2]) if E[2][2] > 0 and E[4][2] > 0 else float("nan")
     rows.append(["p = log2(E_f4/E_f2)", "", "", "", "", "", "", "", "", "", "%.3f" % p])
-    write_csv("verify_thin.csv",
+    write_csv("kiem_chung_lam_thua.csv",
               ["Lưới", "Số mốc", "Q (xe·phút)", "T* đúng (phút)", "T = b (phút)", "|T − T*| (phút)",
                "Residual F(T) (xe·phút)", "MAE (phút)", "RMSE (phút)", "E∞ (phút)", "p"], rows)
     print("  p = log2(E_f4 / E_f2) = %.3f" % p)
     print("  => Sai số như nhau ở mọi lưới: hình thang chính xác với hàm bậc nhất, sai số chỉ do dung sai")
     print("     chia đôi, nên p = 0 (không phụ thuộc bước lưới). Bậc trên dữ liệu thật: xem mo_hinh.py.")
-    print("Đã ghi results/verify_thin.csv")
+    print("Đã ghi results/kiem_chung/kiem_chung_lam_thua.csv")
 
 
 if __name__ == "__main__":
